@@ -208,11 +208,10 @@ main { position: relative; z-index: 3; }
   .sheet { grid-template-columns: 1fr 1fr; }
   .cell--2 { grid-column: span 2; }
 }
-@media (max-width: 760px) {
+@media (max-width: 1099px) {
   :root { --nav-h: 58px; }
   .motion-label { display: none; }
-  .scene, .scene--left, .scene--right { justify-content: center; align-items: flex-end; padding: calc(var(--nav-h) + 24px) 14px 28px; }
-  .scene--hero { align-items: flex-start; padding-top: calc(var(--nav-h) + 30px); }
+  .scene, .scene--left, .scene--right { justify-content: center; align-items: flex-end; padding: calc(var(--nav-h) + 36vh) 14px 28px; }
   .panel { padding: 24px 20px 20px; }
   .panel--bare { padding: 0 6px; }
   .depth { display: none; }

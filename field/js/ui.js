@@ -10,7 +10,7 @@
     titles.forEach(function (el) {
       el.style.setProperty("--fs", "1");
       var avail = innerWidth - el.getBoundingClientRect().left - 28, max = 150;
-      if (el.hasAttribute("data-fit-col") && innerWidth > 760) avail = Math.min(avail, el.parentElement.getBoundingClientRect().width);
+      if (el.hasAttribute("data-fit-col") && innerWidth > 1099) avail = Math.min(avail, el.parentElement.getBoundingClientRect().width);
       el.style.whiteSpace = "nowrap";
       for (; max >= 62; max -= 4) { el.style.setProperty("--w", max); if (el.scrollWidth <= avail) break; }
       if (max < 62) { max = 62; el.style.setProperty("--w", 62); el.style.setProperty("--fs", Math.max(0.5, avail / el.scrollWidth).toFixed(3)); }

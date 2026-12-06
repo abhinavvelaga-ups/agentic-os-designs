@@ -145,7 +145,7 @@ function inStar(x, y) { // 4-point star made of concave curves; test with a supe
 }
 
 function build() {
-  mobile = innerWidth < 760;
+  mobile = innerWidth < 1100; // phones and tablets: formations sit above the copy
   C.set(mobile ? 0 : 3.85, mobile ? 2.35 : -0.5, 0); SC = mobile ? 0.5 : 0.74;
   // park slots: a fine chip grid across the whole wall
   const cols = 48, rows = 25;

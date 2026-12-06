@@ -192,7 +192,7 @@ h3 { margin: 28px 0 10px; font: 800 20px/1.1 var(--f-display); font-variation-se
 .js .rv.in { opacity: 1; transform: none; }
 
 @media (max-width: 1100px) { .rail { display: none; } .ch { padding-left: clamp(20px, 5vw, 80px); } .foot { padding-left: clamp(20px, 5vw, 80px); } .aos-stats { grid-template-columns: repeat(3, auto); } }
-@media (max-width: 760px) {
+@media (max-width: 1099px) {
   :root { --nav-h: 58px; }
   .nav-links, .motion-label { display: none; }
   .ch { align-items: flex-end; padding: calc(var(--nav-h) + 30vh) 16px 40px; }

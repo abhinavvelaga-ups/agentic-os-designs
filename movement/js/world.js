@@ -599,7 +599,7 @@ const focusV = new THREE.Vector3(), focusYaw = { v: 0, d: 0 }, target = new THRE
 const reserveFill = document.getElementById("reserveFill");
 let mobile = false, W0 = 1, H0 = 1;
 function resize() {
-  W0 = innerWidth; H0 = innerHeight; mobile = W0 < 760;
+  W0 = innerWidth; H0 = innerHeight; mobile = W0 < 1100; // phones and tablets: the watch sits above the copy
   renderer.setSize(W0, H0, false); composer.setPixelRatio(DPR); composer.setSize(W0, H0);
   camera.aspect = W0 / H0; camera.updateProjectionMatrix();
 }
@@ -698,7 +698,7 @@ function frame(now) {
   target.set(k.tx, k.ty, k.tz).addScaledVector(focusV, fw);
   let shiftX = k.shift, shiftY = k.sy;
   if (mobile) {
-    dist *= Math.max(1, 1.0 / camera.aspect);
+    dist *= Math.max(1.9, 1.0 / camera.aspect);
     shiftX = 0; shiftY = -0.27;
   }
   camera.position.set(target.x + Math.sin(yaw) * Math.cos(pitch) * dist, target.y + Math.sin(pitch) * dist, target.z + Math.cos(yaw) * Math.cos(pitch) * dist);

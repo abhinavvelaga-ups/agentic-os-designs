@@ -432,9 +432,11 @@ let mobile = false;
 function kf(i) {
   const k = KF_DESK[clamp(i, 0, KF_DESK.length - 1)];
   if (!mobile) return k;
-  // phones: no side shift; the hero/install model sits low, under the copy; focus scenes sit high, above the panel
-  const hero = i === 0 || i === KF_DESK.length - 1;
-  return [k[0], k[1], k[2], k[3], k[4] + 0.08, k[5] * (hero ? 1.75 : 1.5), 0, hero ? 5.2 : (k[7] || 0) - 1.6];
+  // phones and tablets: no side shift. The model is lifted into the band above the copy in
+  // screen space (setViewOffset in frame), so the distance only decides its size:
+  // whole-stack views fit the band's height, single-layer close-ups fit the screen's width.
+  if (k[1] >= 8) return [k[0], k[1], k[2], k[3], k[4] + 0.08, k[5] * 2.5 * (1 + (k[0] - 0.32) * 0.25), 0, k[7] || 0];
+  return [k[0], k[1], k[2], k[3], k[4] + 0.08, k[5] * 1.7 * Math.max(1, 0.75 / camera.aspect), 0, 0];
 }
 function lerpKF(p) {
   const i = Math.floor(p), f = AOS.ease(p - i), a = kf(i), b = kf(i + 1);
@@ -486,7 +488,8 @@ const target = new THREE.Vector3(), m4 = new THREE.Matrix4(), q = new THREE.Quat
 let mx = 0, my = 0;
 function resize() {
   const w = innerWidth, h = innerHeight;
-  mobile = w < 760;
+  mobile = w < 1100; // phones and tablets: the model sits above the copy, never beside it
+  if (!mobile) camera.clearViewOffset();
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
 }
 addEventListener("resize", resize); resize();
@@ -522,6 +525,10 @@ function frame(now) {
   camera.lookAt(target);
   // filmOffset moves the view window; this puts the subject `shift` of the screen width to the right
   camera.filmOffset = -shift * 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect * camera.getFilmWidth();
+  // phones and tablets: centre the model in the band between the nav (58px) and the copy (nav + 36vh)
+  if (mobile) camera.setViewOffset(innerWidth, innerHeight, 0, 0.32 * innerHeight - 58, innerWidth, innerHeight);
+  // the small-screen camera stands further back, so the fog starts from the camera, not from fixed depths
+  scene.fog.near = mobile ? dist + 8 : 26; scene.fog.far = mobile ? dist + 44 : 62;
   camera.updateProjectionMatrix();
 
   // spark floats above the top layer

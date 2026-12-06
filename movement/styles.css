@@ -188,12 +188,12 @@ main { position: relative; z-index: 3; }
   .nav-end { margin-left: auto; }
   .spec { grid-template-columns: repeat(2, 1fr); }
 }
-@media (max-width: 760px) {
+@media (max-width: 1099px) {
   :root { --nav-h: 58px; }
   body { font-size: 15.5px; }
   .motion-label { display: none; }
   .reserve { display: none; }
-  .sc, .sc--right { align-items: flex-end; justify-content: stretch; padding: calc(var(--nav-h) + 36vh) 12px 28px; }
+  .sc, .sc--right { align-items: flex-end; justify-content: center; padding: calc(var(--nav-h) + 36vh) 12px 28px; }
   .sc--hero { align-items: flex-end; }
   .sc--hero .txt { padding: 0 6px; }
   .txt { padding: 26px 20px 24px; }
