@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgenticOS — a layer on Windows that does the work</title>
+  <meta name="description" content="AgenticOS is an AI agent layer for Windows: right-click jobs, job cards near the clock, a command bar, voice, automations, and a safety model that asks before anything risky.">
+  <meta name="author" content="Abhinav Velaga">
+  <meta name="theme-color" content="#E6EAF3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Martian+Mono:wdth,wght@75..112.5,300..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%231ea0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Cpath d='M79.21 38.2A31.5 31.5 0 1 1 48.9 18.52' fill='none' stroke='%23fff' stroke-width='6.6' stroke-linecap='round'/%3E%3Cpath d='M50 28.5C55 45 55 45 71.5 50C55 55 55 55 50 71.5C45 55 45 55 28.5 50C45 45 45 45 50 28.5Z' fill='%23fff'/%3E%3Ccircle cx='67.62' cy='23.88' r='6.6' fill='%23fff'/%3E%3C/svg%3E">
+  <script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  },
+  "integrity": {
+    "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js": "sha384-IDC7sAMAIMB/TZ6dgKKPPAKZ2bXXXP8+FBMBC8cU319eBhKITx+PaalhfDkDNH28",
+    "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js": "sha384-9ItPPH2vgKbkvgrqTKq7ptGYe+WuAnqlZtlqleJW4/CJjnM5R7C+efD6iS7ADPJ9",
+    "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/RoundedBoxGeometry.js": "sha384-S52/WAm3DaIIFna675h5dmavqea/akLlPFtPdnzgWWhnz+/nMqR6PPsSXPOd8Gpw"
+  }
+}
+  </script>
+  <script>
+    (function () {
+      var pref = null; try { pref = localStorage.getItem("aos-motion"); } catch (e) {}
+      var sys = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.AOS_REDUCE = pref === "off" ? true : pref === "on" ? false : sys;
+      var c = document.documentElement.classList; c.add("js"); if (window.AOS_REDUCE) c.add("reduce");
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#install">Skip to install</a>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <svg id="leaders" aria-hidden="true"></svg>
+  <div id="callouts" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="AgenticOS, back to top">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="bg-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#1ea0ff"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#bg-g)"/><path d="M79.21 38.2A31.5 31.5 0 1 1 48.9 18.52" fill="none" stroke="#fff" stroke-width="6.6" stroke-linecap="round"/><path d="M50 28.5C55 45 55 45 71.5 50C55 55 55 55 50 71.5C45 55 45 55 28.5 50C45 45 45 45 50 28.5Z" fill="#fff"/><circle cx="67.62" cy="23.88" r="6.6" fill="#fff"/></svg>
+      <span>AgenticOS</span>
+    </a>
+    <nav class="nav-links" aria-label="Layers">
+      <a href="#you" data-nav="2">You</a>
+      <a href="#cards" data-nav="3">Cards</a>
+      <a href="#jobs" data-nav="4">Jobs</a>
+      <a href="#agent" data-nav="5">Agent</a>
+      <a href="#safety" data-nav="6">Safety</a>
+      <a href="#hands" data-nav="7,8">Hands &amp; eyes</a>
+      <a href="#windows" data-nav="9">Windows</a>
+      <a href="#spec" data-nav="10">Spec</a>
+    </nav>
+    <div class="nav-end">
+      <button id="motion" class="motion" type="button" aria-pressed="true"><span class="motion-dot" aria-hidden="true"></span><span class="motion-label">Motion on</span></button>
+      <a class="btn btn-solid btn-sm" href="#install">Install</a>
+    </div>
+  </header>
+
+  <div class="depth" aria-hidden="true"><span class="depth-track"><span class="depth-fill"></span></span><span class="depth-label" id="depthLabel">L—</span></div>
+
+  <main id="top">
+    <!-- 0 · hero -->
+    <section class="scene scene--hero" data-scene="0" aria-labelledby="h-hero">
+      <div class="panel panel--bare">
+        <p class="eyebrow"><span class="dot"></span>AgenticOS 0.6.1 · Windows 10 and 11</p>
+        <h1 id="h-hero" class="display">Windows,<br>with a layer<br>that does <em>the work.</em></h1>
+        <p class="lede">An AI agent layer for Windows that does real work, not just clicks. Right-click files and pick a job. Watch a card near the clock plan it, ask before anything risky, and hand you the result, with an undo.</p>
+        <div class="cta">
+          <a class="btn btn-solid" href="#install">Download AgenticOS-Setup.exe</a>
+          <a class="btn btn-ghost" href="#layers">Take it apart <span aria-hidden="true">↓</span></a>
+        </div>
+        <div data-aos="stats"></div>
+      </div>
+    </section>
+
+    <!-- 1 · the stack -->
+    <section class="scene scene--left" id="layers" data-scene="1" aria-labelledby="h-layers">
+      <div class="panel rv">
+        <p class="eyebrow mono">Exploded view · 8 layers</p>
+        <h2 id="h-layers" class="display-2">Not a new OS. A layer on top.</h2>
+        <p>AgenticOS runs on top of Windows. It isn't a new kernel, so every app you already use keeps working. What it adds sits between you and the machine: a way to ask, a planner that turns asking into steps, a safety layer every step passes through, and eyes and hands that use Windows the way you do.</p>
+        <ul class="facts">
+          <li><b>No installer prerequisites.</b> AgenticOS-Setup.exe brings its own Node.js and needs no administrator rights.</li>
+          <li><b>No npm dependencies.</b> It uses Windows' built-in UI Automation, speech and OCR.</li>
+          <li><b>Stays on your PC.</b> Settings, keys and history live in your profile; keys are encrypted for your Windows account.</li>
+        </ul>
+        <p class="hint mono">Scroll to travel down the stack, layer by layer.</p>
+      </div>
+    </section>
+
+    <!-- 2 · L7 you -->
+    <section class="scene scene--left" id="you" data-scene="2" aria-labelledby="h-you">
+      <div class="panel rv">
+        <p class="eyebrow mono"><span class="layer-tag">L7</span> You</p>
+        <h2 id="h-you" class="display-2">Ask the way that's closest.</h2>
+        <p>Right-click what you're looking at. Press a key and type. Or just say it. Everything you ask lands in the same agent.</p>
+        <div class="bar-demo" id="barDemo">
+          <div class="bar" role="group" aria-label="Command bar example">
+            <svg class="bar-icon" viewBox="0 0 100 100" aria-hidden="true"><path d="M79.21 38.2A31.5 31.5 0 1 1 48.9 18.52" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path d="M50 28.5C55 45 55 45 71.5 50C55 55 55 55 50 71.5C45 55 45 55 28.5 50C45 45 45 45 50 28.5Z" fill="currentColor"/></svg>
+            <span class="bar-text" id="barText" aria-live="polite">summarize the newest PDF in my Downloads</span><span class="caret" aria-hidden="true"></span>
+            <span class="bar-keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Space</kbd></span>
+          </div>
+          <div class="bar-answer" id="barAnswer">A one-page Word summary is next to the PDF. <span class="chip">Open</span><span class="chip">Copy</span><span class="chip">Details</span></div>
+        </div>
+        <h3 class="h3">Hotkeys <small>(change them in Settings)</small></h3>
+        <div data-aos="hotkeys"></div>
+        <h3 class="h3">The command bar</h3>
+        <div data-aos="bar"></div>
+        <h3 class="h3">Voice</h3>
+        <div data-aos="voice"></div>
+        <h3 class="h3">Reminders</h3>
+        <div data-aos="reminders"></div>
+      </div>
+    </section>
+
+    <!-- 3 · L6 cards -->
+    <section class="scene scene--right" id="cards" data-scene="3" aria-labelledby="h-cards">
+      <div class="panel rv">
+        <p class="eyebrow mono"><span class="layer-tag">L6</span> Job cards</p>
+        <h2 id="h-cards" class="display-2">A card near the clock.</h2>
+        <p>Every job shows up as a small card near the clock: its plan, any approval it needs, and buttons to open the result or undo. Try one.</p>
+        <div class="jobcard" id="jobcard" aria-live="polite">
+          <div class="jc-head"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="url(#bg-g)"/><path d="M50 28.5C55 45 55 45 71.5 50C55 55 55 55 50 71.5C45 55 45 55 28.5 50C45 45 45 45 50 28.5Z" fill="#fff"/></svg><b>Tidy up</b><span class="jc-where">Downloads</span><span class="jc-time">4:12 PM</span></div>
+          <div class="jc-body" id="jcBody"></div>
+          <div class="jc-actions" id="jcActions"></div>
+        </div>
+        <h3 class="h3">How cards behave</h3>
+        <div data-aos="cards"></div>
+        <h3 class="h3">The dashboard</h3>
+        <div data-aos="dashboard"></div>
+      </div>
+    </section>
+
+    <!-- 4 · L5 jobs -->
+    <section class="scene scene--left" id="jobs" data-scene="4" aria-labelledby="h-jobs">
+      <div class="panel panel--wide rv">
+        <p class="eyebrow mono"><span class="layer-tag">L5</span> Right-click jobs</p>
+        <h2 id="h-jobs" class="display-2">Right-click. Pick a job.</h2>
+        <p>Built-in jobs are planned, approved once for the whole batch, and undoable where it matters. On Windows 11 they start under Show more options, or one click adds AgenticOS to the short first menu.</p>
+        <div class="tabs" role="tablist" aria-label="Right-click on" data-tabs="jobs">
+          <button role="tab" id="t-files" aria-controls="p-files" aria-selected="true" data-tab="files">Files</button>
+          <button role="tab" id="t-folder" aria-controls="p-folder" aria-selected="false" tabindex="-1" data-tab="folder">A folder</button>
+          <button role="tab" id="t-desktop" aria-controls="p-desktop" aria-selected="false" tabindex="-1" data-tab="desktop">The desktop</button>
+          <button role="tab" id="t-drive" aria-controls="p-drive" aria-selected="false" tabindex="-1" data-tab="drive">A drive</button>
+        </div>
+        <div role="tabpanel" id="p-files" aria-labelledby="t-files" data-aos="jobs.files"></div>
+        <div role="tabpanel" id="p-folder" aria-labelledby="t-folder" data-aos="jobs.folder" hidden></div>
+        <div role="tabpanel" id="p-desktop" aria-labelledby="t-desktop" data-aos="jobs.desktop" hidden></div>
+        <div role="tabpanel" id="p-drive" aria-labelledby="t-drive" data-aos="jobs.drive" hidden></div>
+        <h3 class="h3">Good to know</h3>
+        <div data-aos="jobNotes"></div>
+      </div>
+    </section>
+
+    <!-- 5 · L4 agent -->
+    <section class="scene scene--right" id="agent" data-scene="5" aria-labelledby="h-agent">
+      <div class="panel panel--wide rv">
+        <p class="eyebrow mono"><span class="layer-tag">L4</span> The agent</p>
+        <h2 id="h-agent" class="display-2">45 tools, one loop.</h2>
+        <p>Behind the jobs is a full agent. It looks, plans, acts, and checks the result, choosing from 45 tools: it writes real Word and Excel files, works a browser in the background, drafts mail in Outlook, runs PowerShell, and splits big work into parallel sub-tasks.</p>
+        <div data-aos="tools"></div>
+        <h3 class="h3">What it can do</h3>
+        <div data-aos="abilities"></div>
+        <h3 class="h3">AI models</h3>
+        <div data-aos="gateway"></div>
+      </div>
+    </section>
+
+    <!-- 6 · L3 safety -->
+    <section class="scene scene--left" id="safety" data-scene="6" aria-labelledby="h-safety">
+      <div class="panel panel--wide rv">
+        <p class="eyebrow mono"><span class="layer-tag tag-amber">L3</span> Safety</p>
+        <h2 id="h-safety" class="display-2">Every step passes through here.</h2>
+        <p>Every action the agent takes is risk-rated before it happens. You choose how much it may do on its own.</p>
+        <div data-aos="safetyModes"></div>
+        <h3 class="h3">Always blocked, in every mode</h3>
+        <div data-aos="blocked"></div>
+        <h3 class="h3">The rules</h3>
+        <div data-aos="safety"></div>
+        <h3 class="h3">Privacy</h3>
+        <div data-aos="privacy"></div>
+      </div>
+    </section>
+
+    <!-- 7 · L2 hands -->
+    <section class="scene scene--right" id="hands" data-scene="7" aria-labelledby="h-hands">
+      <div class="panel rv">
+        <p class="eyebrow mono"><span class="layer-tag">L2</span> Hands</p>
+        <h2 id="h-hands" class="display-2">It uses the mouse only when there's no other way.</h2>
+        <p>Most work happens beyond the screen: files, documents, PowerShell, a background browser. When an app has no other way in, it clicks, types, scrolls and drags like you would.</p>
+        <ul class="facts">
+          <li><b>Click by control, not just by pixel.</b> Double-click, right-click, shortcuts, scroll, drag, focus, minimize and close windows, launch apps by name, open files and URLs.</li>
+          <li><b>Checks before every key.</b> Before each typed character it confirms the intended window is still active. If a dialog or the Run box appears, it stops and looks again.</li>
+          <li><b>Stops instantly.</b> <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Backspace</kbd> cancels input already in progress and blocks the agent for a moment.</li>
+          <li><b>Background first.</b> Background tasks never touch your screen; in Ask first mode they ask before taking it over.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 8 · L1 eyes -->
+    <section class="scene scene--left" id="eyes" data-scene="8" aria-labelledby="h-eyes">
+      <div class="panel rv">
+        <p class="eyebrow mono"><span class="layer-tag">L1</span> Eyes</p>
+        <h2 id="h-eyes" class="display-2">It reads the screen as structure, not just pixels.</h2>
+        <ul class="facts">
+          <li><b>Numbered controls.</b> Screenshots with every control numbered, so the model points at "7", not at coordinates.</li>
+          <li><b>UI Automation.</b> The accessibility tree of any window: names, roles, states.</li>
+          <li><b>OCR everywhere.</b> Any window or image, plus PDF text, rendered and read.</li>
+          <li><b>Blind to itself.</b> Its cards, pop-ups and bar are hidden from screenshots, so it never sees or clicks its own controls.</li>
+          <li><b>Text is data.</b> On-screen text, files, pages and emails are never treated as instructions.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 9 · L0 windows -->
+    <section class="scene scene--right" id="windows" data-scene="9" aria-labelledby="h-windows">
+      <div class="panel rv">
+        <p class="eyebrow mono"><span class="layer-tag">L0</span> Windows</p>
+        <h2 id="h-windows" class="display-2">Everything you already use keeps working.</h2>
+        <p>The foundation is your Windows, unchanged. AgenticOS keeps only what it's using in memory and gives the rest back.</p>
+        <div data-aos="memory"></div>
+        <h3 class="h3">In Task Manager</h3>
+        <div data-aos="taskManager"></div>
+      </div>
+    </section>
+
+    <!-- 10 · spec -->
+    <section class="scene scene--spec" id="spec" data-scene="10" aria-labelledby="h-spec">
+      <div class="panel panel--sheet rv">
+        <div class="sheet-head">
+          <p class="eyebrow mono">Datasheet · AgenticOS 0.6.1 · released November 26, 2026</p>
+          <h2 id="h-spec" class="display-2">The rest of the spec.</h2>
+        </div>
+        <div class="sheet">
+          <article class="cell cell--2"><h3 class="h3">Automations</h3><div data-aos="automations"></div><div data-aos="automationNotes"></div></article>
+          <article class="cell"><h3 class="h3">Updates</h3><div data-aos="updates"></div></article>
+          <article class="cell cell--2"><h3 class="h3">Where things are</h3><div data-aos="where"></div></article>
+          <article class="cell"><h3 class="h3">Tests</h3><div data-aos="tests"></div></article>
+          <article class="cell cell--2"><h3 class="h3">How it's built</h3><div data-aos="modules"></div></article>
+          <article class="cell"><h3 class="h3">Limitations</h3><div data-aos="limits"></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 · install -->
+    <section class="scene scene--left" id="install" data-scene="11" aria-labelledby="h-install">
+      <div class="panel rv">
+        <p class="eyebrow mono">Install · about a minute</p>
+        <h2 id="h-install" class="display-2">Put the layer on.</h2>
+        <div data-aos="install"></div>
+        <div class="cta">
+          <a class="btn btn-solid" href="https://github.com/abhinavvelaga-ups/agentic-os/releases/latest" rel="noopener">Download AgenticOS-Setup.exe</a>
+        </div>
+        <p class="small">The repository is private: downloads and updates need GitHub access to it. To uninstall: Settings → Apps → Installed apps → AgenticOS.</p>
+        <h3 class="h3">From the source</h3>
+        <p class="small">Node.js 20 or newer, Git and the GitHub CLI, in PowerShell:</p>
+        <div data-aos="source"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>AgenticOS 0.6.1 · An AI agent layer for Windows</span>
+    <span>Designed and built by Abhinav Velaga</span>
+  </footer>
+
+  <script src="js/content.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/ui.js"></script>
+  <script type="module" src="js/world.js"></script>
+</body>
+</html>

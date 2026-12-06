@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgenticOS — right-click, pick a job, it's done</title>
+  <meta name="description" content="AgenticOS puts an AI agent in the Windows right-click menu: tidy up, free up space, extract to Excel, smart rename, convert, translate, research, health checks, and anything you ask.">
+  <meta name="author" content="Abhinav Velaga">
+  <meta name="theme-color" content="#4B3BEA">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&family=Onest:wght@400..700&family=Spline+Sans+Mono:wght@400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%231ea0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Cpath d='M79.21 38.2A31.5 31.5 0 1 1 48.9 18.52' fill='none' stroke='%23fff' stroke-width='6.6' stroke-linecap='round'/%3E%3Cpath d='M50 28.5C55 45 55 45 71.5 50C55 55 55 55 50 71.5C45 55 45 55 28.5 50C45 45 45 45 50 28.5Z' fill='%23fff'/%3E%3Ccircle cx='67.62' cy='23.88' r='6.6' fill='%23fff'/%3E%3C/svg%3E">
+  <script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  },
+  "integrity": {
+    "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js": "sha384-IDC7sAMAIMB/TZ6dgKKPPAKZ2bXXXP8+FBMBC8cU319eBhKITx+PaalhfDkDNH28",
+    "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js": "sha384-9ItPPH2vgKbkvgrqTKq7ptGYe+WuAnqlZtlqleJW4/CJjnM5R7C+efD6iS7ADPJ9",
+    "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/RoundedBoxGeometry.js": "sha384-S52/WAm3DaIIFna675h5dmavqea/akLlPFtPdnzgWWhnz+/nMqR6PPsSXPOd8Gpw"
+  }
+}
+  </script>
+  <script>
+    (function () {
+      var pref = null; try { pref = localStorage.getItem("aos-motion"); } catch (e) {}
+      var sys = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.AOS_REDUCE = pref === "off" ? true : pref === "on" ? false : sys;
+      var c = document.documentElement.classList; c.add("js"); if (window.AOS_REDUCE) c.add("reduce");
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#install">Skip to install</a>
+  <div class="field" aria-hidden="true"></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="AgenticOS, back to top">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M79.21 38.2A31.5 31.5 0 1 1 48.9 18.52" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/><path d="M50 28.5C55 45 55 45 71.5 50C55 55 55 55 50 71.5C45 55 45 55 28.5 50C45 45 45 45 50 28.5Z" fill="#fff"/><circle cx="67.62" cy="23.88" r="7" fill="#fff"/></svg>
+      <span>AgenticOS</span>
+    </a>
+    <nav class="nav-links" aria-label="Chapters">
+      <a href="#tidy" data-nav="1,2,3,4,5,6,7">Jobs</a>
+      <a href="#card" data-nav="8">Cards</a>
+      <a href="#ask" data-nav="9">Ask</a>
+      <a href="#everything" data-nav="10">Everything else</a>
+    </nav>
+    <div class="nav-end">
+      <button id="motion" class="motion" type="button" aria-pressed="true"><span class="motion-dot" aria-hidden="true"></span><span class="motion-label">Motion on</span></button>
+      <a class="btn btn-white btn-sm" href="#install">Install</a>
+    </div>
+  </header>
+
+  <ol class="rail" aria-label="Jobs">
+    <li><a href="#tidy" data-nav="1">Tidy up</a></li>
+    <li><a href="#space" data-nav="2">Free up space</a></li>
+    <li><a href="#excel" data-nav="3">Extract to Excel</a></li>
+    <li><a href="#rename" data-nav="4">Smart rename</a></li>
+    <li><a href="#docs" data-nav="5">Documents</a></li>
+    <li><a href="#research" data-nav="6">Research</a></li>
+    <li><a href="#health" data-nav="7">Health check</a></li>
+  </ol>
+
+  <main id="top">
+    <!-- 0 · hero -->
+    <section class="ch ch--hero" data-scene="0" aria-labelledby="h-hero">
+      <div class="col">
+        <p class="path"><span>Right-click</span><i>›</i><span class="on">AgenticOS</span><i>›</i><span>pick a job</span></p>
+        <h1 id="h-hero" class="mega" data-stretch="0" data-fit-col>Right-click.<br>Pick a job.<br><em>Done.</em></h1>
+        <p class="lede">AgenticOS is an AI agent layer for Windows that does real work, not just clicks. It lives in the right-click menu. Each job appears as a small card near the clock with its plan, any approval it needs, and buttons to open the result or undo.</p>
+        <div class="cta">
+          <a class="btn btn-white" href="#install">Download for Windows</a>
+          <a class="btn btn-line" href="#tidy">See the jobs <span aria-hidden="true">↓</span></a>
+        </div>
+        <div data-aos="stats"></div>
+      </div>
+    </section>
+
+    <!-- 1 · tidy up -->
+    <section class="ch" id="tidy" data-scene="1" aria-labelledby="h-tidy">
+      <div class="col">
+        <p class="path"><span>Right-click a folder</span><i>›</i><span class="on">Tidy up</span></p>
+        <h2 id="h-tidy" class="mega" data-stretch="1">Tidy up</h2>
+        <p class="lede">By type, by date, or by what the files actually say. You approve the whole plan once, and you can undo all of it.</p>
+        <div class="receipt rv">
+          <p class="r-head">The plan, before anything moves</p>
+          <p class="r-big">Sort 42 files in Downloads into 5 folders</p>
+          <dl class="r-rows"><div><dt>Documents</dt><dd>14</dd></div><div><dt>Pictures</dt><dd>11</dd></div><div><dt>Installers</dt><dd>7</dd></div><div><dt>Archives</dt><dd>6</dd></div><div><dt>Other</dt><dd>4</dd></div></dl>
+          <ul class="r-notes"><li>Skips files still downloading or just changed</li><li>Refuses system and program folders</li><li>Never replaces an existing file</li><li>Undo from the card or the dashboard</li></ul>
+        </div>
+        <p class="also">Also on the desktop: <b>Tidy up the desktop</b>.</p>
+      </div>
+    </section>
+
+    <!-- 2 · free up space -->
+    <section class="ch" id="space" data-scene="2" aria-labelledby="h-space">
+      <div class="col">
+        <p class="path"><span>Right-click a folder, the desktop or a drive</span><i>›</i><span class="on">Free up space</span></p>
+        <h2 id="h-space" class="mega" data-stretch="2">Free up space</h2>
+        <p class="lede">It finds duplicates and old installers and moves them to the Recycle Bin. Only to the Recycle Bin, so nothing is gone until you empty it.</p>
+        <div class="receipt rv">
+          <p class="r-head">Approval needed</p>
+          <p class="r-big">Move 12 files to the Recycle Bin? 1.8 GB</p>
+          <dl class="r-rows"><div><dt>Exact duplicates</dt><dd>8</dd></div><div><dt>Old installers</dt><dd>4</dd></div></dl>
+          <ul class="r-notes"><li>Folder jobs skip key and password files they come across</li><li>Network shares always need your OK</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · extract to excel -->
+    <section class="ch" id="excel" data-scene="3" aria-labelledby="h-excel">
+      <div class="col">
+        <p class="path"><span>Right-click files or a folder</span><i>›</i><span class="on">Extract data to Excel</span></p>
+        <h2 id="h-excel" class="mega" data-stretch="3">Extract to Excel</h2>
+        <p class="lede">Invoices, receipts and forms become one row per file, in a real .xlsx it writes itself, with no Office needed and no dependencies.</p>
+        <div class="receipt rv">
+          <p class="r-head">Receipts.xlsx · 18 rows</p>
+          <table class="r-table"><thead><tr><th>File</th><th>Vendor</th><th>Date</th><th>Total</th></tr></thead>
+            <tbody><tr><td>scan_004.png</td><td>Office supply</td><td>11/02</td><td>$84.20</td></tr><tr><td>inv-2291.pdf</td><td>Print shop</td><td>11/09</td><td>$312.00</td></tr><tr><td>receipt 7.jpg</td><td>Taxi</td><td>11/14</td><td>$26.50</td></tr></tbody></table>
+        </div>
+        <p class="also">Also: <b>Make a file inventory</b>, an Excel sheet of every file in a folder or drive.</p>
+      </div>
+    </section>
+
+    <!-- 4 · smart rename -->
+    <section class="ch" id="rename" data-scene="4" aria-labelledby="h-rename">
+      <div class="col">
+        <p class="path"><span>Right-click files</span><i>›</i><span class="on">Smart rename</span></p>
+        <h2 id="h-rename" class="mega" data-stretch="4">Smart rename</h2>
+        <p class="lede">Photos get the date they were taken; documents get a name from what they say. One approval for the batch, one undo for all of it.</p>
+        <div class="receipt rv">
+          <p class="r-head">Before → after</p>
+          <dl class="r-rows r-rename"><div><dt>IMG_4021.jpg</dt><dd>2026-10-18 Lake trail.jpg</dd></div><div><dt>scan_004.png</dt><dd>Receipt — office supply — 11-02.png</dd></div><div><dt>Document (3).docx</dt><dd>Q4 budget notes.docx</dd></div></dl>
+        </div>
+        <p class="also">Also: <b>Copy text</b> — OCR for images and scans, straight to your clipboard.</p>
+      </div>
+    </section>
+
+    <!-- 5 · documents -->
+    <section class="ch" id="docs" data-scene="5" aria-labelledby="h-docs">
+      <div class="col">
+        <p class="path"><span>Right-click documents</span><i>›</i><span class="on">Summarize · Convert · Translate · Compare</span></p>
+        <h2 id="h-docs" class="mega" data-stretch="5">Documents</h2>
+        <p class="lede">Real Word, Excel and PDF files, written by AgenticOS itself and saved next to what you selected.</p>
+        <div class="grid2 rv">
+          <div class="tile"><b>Summarize</b><span>A Word document with the summary, for one file or a whole folder.</span></div>
+          <div class="tile"><b>Convert to PDF</b><span>Word, Excel, PowerPoint, pictures, text and web pages. Several pictures become one PDF. Office runs hidden, macros off, never touching a copy you have open.</span></div>
+          <div class="tile"><b>Translate…</b><span>Word, PDF, text and Markdown, into the language you choose.</span></div>
+          <div class="tile"><b>Compare documents</b><span>Select two versions: a Word report of what was removed, added and changed, with a summary of what matters.</span></div>
+        </div>
+        <p class="also">Convert to PDF prints offline: a web page can't load anything, run scripts or redirect.</p>
+      </div>
+    </section>
+
+    <!-- 6 · research -->
+    <section class="ch" id="research" data-scene="6" aria-labelledby="h-research">
+      <div class="col">
+        <p class="path"><span>Right-click the desktop</span><i>›</i><span class="on">Research a topic…</span></p>
+        <h2 id="h-research" class="mega" data-stretch="6">Research</h2>
+        <p class="lede">A cited Word report, plus a comparison sheet when you ask for the “best” or “X vs Y”. It works in its own background browser, never your mouse.</p>
+        <div class="receipt rv">
+          <p class="r-head">Documents\AgenticOS</p>
+          <p class="r-big">E-bikes vs scooters for a 6 km commute</p>
+          <dl class="r-rows"><div><dt>Report</dt><dd>Word · 9 cited sources</dd></div><div><dt>Comparison</dt><dd>Excel · 7 models × 11 criteria</dd></div></dl>
+          <ul class="r-notes"><li>For news, versions and prices it searches first and names the source</li><li>An answer that gives up without searching is sent back to search</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · health -->
+    <section class="ch" id="health" data-scene="7" aria-labelledby="h-health">
+      <div class="col">
+        <p class="path"><span>Right-click the desktop or a drive</span><i>›</i><span class="on">PC health check · Daily briefing</span></p>
+        <h2 id="h-health" class="mega" data-stretch="7">Health check</h2>
+        <p class="lede">A report on your PC with fixes, saved to Documents\AgenticOS. Next to it on the desktop menu: a daily briefing of meetings, free time, unread mail and weather.</p>
+        <div class="grid2 rv">
+          <div class="tile"><b>PC health check</b><span>Disk, startup, updates and more, with the fixes it suggests.</span></div>
+          <div class="tile"><b>Daily briefing</b><span>Meetings, free time, unread mail and weather, on one page.</span></div>
+          <div class="tile"><b>Ask AgenticOS…</b><span>Anything about the files, folder or desktop you right-clicked.</span></div>
+          <div class="tile"><b>Watch this folder…</b><span>Turns into an automation that runs whenever something lands.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 · card -->
+    <section class="ch ch--split" id="card" data-scene="8" aria-labelledby="h-card">
+      <div class="col">
+        <p class="path"><span>Near the clock</span></p>
+        <h2 id="h-card" class="mega" data-stretch="8">The card</h2>
+        <p class="lede">Every job is a small card near the clock. It shows the plan, asks once, works, and leaves you an Open and an Undo. Click through one.</p>
+        <div class="jobcard" id="jobcard" aria-live="polite">
+          <div class="jc-head"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#5B3BF0"/><path d="M50 28.5C55 45 55 45 71.5 50C55 55 55 55 50 71.5C45 55 45 55 28.5 50C45 45 45 45 50 28.5Z" fill="#fff"/></svg><b>Tidy up</b><span class="jc-where">Downloads</span><span class="jc-time">4:12 PM</span></div>
+          <div class="jc-body" id="jcBody"></div>
+          <div class="jc-actions" id="jcActions"></div>
+        </div>
+        <div class="fine rv"><div data-aos="cards"></div><div data-aos="dashboard"></div></div>
+      </div>
+    </section>
+
+    <!-- 9 · ask -->
+    <section class="ch" id="ask" data-scene="9" aria-labelledby="h-ask">
+      <div class="col">
+        <p class="path"><span>Ctrl</span><i>+</i><span>Alt</span><i>+</i><span class="on">Space</span></p>
+        <h2 id="h-ask" class="mega" data-stretch="9">Ask anything</h2>
+        <p class="lede">Press a key anywhere and type, or hold a key and talk. Questions are answered right in the bar; work that needs apps continues on a card.</p>
+        <div class="bar" role="group" aria-label="Command bar example"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 28.5C55 45 55 45 71.5 50C55 55 55 55 50 71.5C45 55 45 55 28.5 50C45 45 45 45 50 28.5Z" fill="currentColor"/></svg><span id="barText" aria-live="polite">reply politely saying yes</span><span class="caret" aria-hidden="true"></span></div>
+        <div class="fine rv">
+          <div data-aos="hotkeys"></div>
+          <h3>The bar</h3><div data-aos="bar"></div>
+          <h3>Voice</h3><div data-aos="voice"></div>
+          <h3>Reminders</h3><div data-aos="reminders"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · everything else -->
+    <section class="ch ch--wide" id="everything" data-scene="10" aria-labelledby="h-every">
+      <div class="col col--wide">
+        <p class="path"><span>Behind every job</span></p>
+        <h2 id="h-every" class="mega" data-stretch="10">Everything else</h2>
+        <p class="lede">Behind the jobs is a full agent with 45 tools, a safety model that asks before anything risky, and automations that run on their own.</p>
+        <div class="tabs" role="tablist" aria-label="Everything else" data-tabs="every">
+          <button role="tab" id="e-t1" aria-controls="e-p1" aria-selected="true" data-tab="abilities">Abilities</button>
+          <button role="tab" id="e-t2" aria-controls="e-p2" aria-selected="false" tabindex="-1" data-tab="safety">Safety</button>
+          <button role="tab" id="e-t3" aria-controls="e-p3" aria-selected="false" tabindex="-1" data-tab="auto">Automations</button>
+          <button role="tab" id="e-t4" aria-controls="e-p4" aria-selected="false" tabindex="-1" data-tab="models">Models &amp; updates</button>
+          <button role="tab" id="e-t5" aria-controls="e-p5" aria-selected="false" tabindex="-1" data-tab="hood">Under the hood</button>
+          <button role="tab" id="e-t6" aria-controls="e-p6" aria-selected="false" tabindex="-1" data-tab="limits">Limits</button>
+        </div>
+        <div class="sheet" role="tabpanel" id="e-p1" aria-labelledby="e-t1"><div data-aos="abilities"></div><h3>45 tools</h3><div data-aos="tools"></div></div>
+        <div class="sheet" role="tabpanel" id="e-p2" aria-labelledby="e-t2" hidden><div data-aos="safetyModes"></div><h3>Always blocked</h3><div data-aos="blocked"></div><h3>Rules</h3><div data-aos="safety"></div><h3>Privacy</h3><div data-aos="privacy"></div></div>
+        <div class="sheet" role="tabpanel" id="e-p3" aria-labelledby="e-t3" hidden><div data-aos="automations"></div><div data-aos="automationNotes"></div></div>
+        <div class="sheet" role="tabpanel" id="e-p4" aria-labelledby="e-t4" hidden><h3>AI models</h3><div data-aos="gateway"></div><h3>Updates</h3><div data-aos="updates"></div></div>
+        <div class="sheet" role="tabpanel" id="e-p5" aria-labelledby="e-t5" hidden><h3>Memory use</h3><div data-aos="memory"></div><div data-aos="taskManager"></div><h3>Where things are</h3><div data-aos="where"></div><h3>How it's built</h3><div data-aos="modules"></div><h3>Tests</h3><div data-aos="tests"></div></div>
+        <div class="sheet" role="tabpanel" id="e-p6" aria-labelledby="e-t6" hidden><div data-aos="limits"></div><h3>Right-click menu notes</h3><div data-aos="jobNotes"></div></div>
+      </div>
+    </section>
+
+    <!-- 11 · install -->
+    <section class="ch" id="install" data-scene="11" aria-labelledby="h-install">
+      <div class="col">
+        <p class="path"><span>Windows 10 and 11</span><i>·</i><span>no admin rights</span></p>
+        <h2 id="h-install" class="mega" data-stretch="11">Install</h2>
+        <div class="receipt rv"><div data-aos="install"></div>
+          <a class="btn btn-ink" href="https://github.com/abhinavvelaga-ups/agentic-os/releases/latest" rel="noopener">Download AgenticOS-Setup.exe</a>
+          <p class="r-small">The repository is private, so downloads and updates need GitHub access to it.</p>
+        </div>
+        <h3 class="h3w">From the source</h3>
+        <div data-aos="source"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot"><span>AgenticOS 0.6.1 · released November 26, 2026</span><span>Designed and built by Abhinav Velaga</span></footer>
+
+  <script src="js/content.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/ui.js"></script>
+  <script type="module" src="js/world.js"></script>
+</body>
+</html>

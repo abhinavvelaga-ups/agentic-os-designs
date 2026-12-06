@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgenticOS — three site designs</title>
+  <meta name="description" content="Three 3D website designs for AgenticOS, an AI agent layer for Windows: Strata, Field and Movement.">
+  <meta name="author" content="Abhinav Velaga">
+  <meta name="theme-color" content="#0E0F1A">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500&family=Martian+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%235B3BF0'/%3E%3Cpath d='M50 28.5C55 45 55 45 71.5 50C55 55 55 55 50 71.5C45 55 45 55 28.5 50C45 45 45 45 50 28.5Z' fill='%23fff'/%3E%3C/svg%3E">
+  <style>
+    :root { --bg: #0E0F1A; --card: #171828; --line: rgba(255,255,255,.09); --ink: #F2F1F8; --mute: #9A9BB4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(90% 60% at 50% -10%, #23205A 0%, var(--bg) 60%); color: var(--ink); font: 400 16px/1.55 "Instrument Sans", system-ui, sans-serif; }
+    main { max-width: 1240px; margin: 0 auto; padding: clamp(40px, 7vw, 96px) clamp(18px, 4vw, 40px) 40px; }
+    .eyebrow { font: 400 12px/1 "Martian Mono", monospace; letter-spacing: .06em; color: var(--mute); margin: 0 0 18px; display: flex; align-items: center; gap: 10px; }
+    .eyebrow svg { width: 22px; height: 22px; }
+    h1 { font: 800 clamp(40px, 6vw, 76px)/1 "Bricolage Grotesque", sans-serif; letter-spacing: -.02em; margin: 0 0 18px; }
+    .lede { max-width: 660px; color: #C4C4D8; font-size: 18px; margin: 0 0 48px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    a.card { display: flex; flex-direction: column; color: inherit; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s, box-shadow .35s; }
+    a.card:hover, a.card:focus-visible { transform: translateY(-6px); border-color: rgba(255,255,255,.22); box-shadow: 0 30px 60px -30px rgba(0,0,0,.8); }
+    a.card:focus-visible { outline: 2px solid #9C8BFF; outline-offset: 4px; }
+    .shot { aspect-ratio: 16 / 10; background: #000 center / cover no-repeat; border-bottom: 1px solid var(--line); }
+    .body { padding: 22px 22px 24px; display: grid; gap: 10px; flex: 1; align-content: start; }
+    .name { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .name b { font: 800 30px/1 "Bricolage Grotesque", sans-serif; letter-spacing: -.01em; }
+    .name span { font: 400 11px/1 "Martian Mono", monospace; color: var(--mute); }
+    .body p { margin: 0; color: #BDBDD2; font-size: 15px; }
+    .chips { display: flex; gap: 6px; margin-top: 4px; }
+    .chips i { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); }
+    .go { margin-top: 6px; font: 500 14px/1 "Instrument Sans", sans-serif; color: #fff; }
+    .go::after { content: "  →"; }
+    footer { max-width: 1240px; margin: 0 auto; padding: 20px clamp(18px, 4vw, 40px) 48px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font: 400 12px/1.6 "Martian Mono", monospace; color: var(--mute); }
+    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; max-width: 620px; } }
+    @media (prefers-reduced-motion: reduce) { a.card { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#5B3BF0"/><path d="M50 28.5C55 45 55 45 71.5 50C55 55 55 55 50 71.5C45 55 45 55 28.5 50C45 45 45 45 50 28.5Z" fill="#fff"/></svg>AgenticOS 0.6.1 · three site designs</p>
+    <h1>One product,<br>three worlds.</h1>
+    <p class="lede">AgenticOS is an AI agent layer for Windows: right-click jobs, a command bar, voice, automations and 45 tools, with every risky step checked first. Each design below tells the whole product in its own 3D world. Open one and scroll.</p>
+    <div class="grid">
+      <a class="card" href="strata/">
+        <div class="shot" style="background-image:url(thumbs/strata.jpg)" role="img" aria-label="Strata: a stack of glass layers"></div>
+        <div class="body">
+          <div class="name"><b>Strata</b><span>glass · daylight</span></div>
+          <p>The product as eight floating glass layers, from you down to Windows. Scroll to travel down the stack; each layer runs a live screen.</p>
+          <div class="chips" aria-hidden="true"><i style="background:#E6EAF3"></i><i style="background:#6A47FF"></i><i style="background:#138EF2"></i><i style="background:#121527"></i></div>
+          <span class="go">Open Strata</span>
+        </div>
+      </a>
+      <a class="card" href="field/">
+        <div class="shot" style="background-image:url(thumbs/field.jpg)" role="img" aria-label="Field: porcelain tiles on a violet field"></div>
+        <div class="body">
+          <div class="name"><b>Field</b><span>tiles · violet</span></div>
+          <p>1,200 porcelain files act out every right-click job: filing, cleaning up, becoming a spreadsheet, a report, a health check.</p>
+          <div class="chips" aria-hidden="true"><i style="background:#5B3BF0"></i><i style="background:#1268E0"></i><i style="background:#FFC94D"></i><i style="background:#fff"></i></div>
+          <span class="go">Open Field</span>
+        </div>
+      </a>
+      <a class="card" href="movement/">
+        <div class="shot" style="background-image:url(thumbs/movement.jpg)" role="img" aria-label="Movement: a hand-finished watch"></div>
+        <div class="body">
+          <div class="name"><b>Movement</b><span>calibre · enamel</span></div>
+          <p>The product as a hand-finished watch movement. Scroll turns it over and takes it apart; scrolling also winds the rotor.</p>
+          <div class="chips" aria-hidden="true"><i style="background:#0B1735"></i><i style="background:#D4AF6A"></i><i style="background:#DADFE8"></i><i style="background:#C21A47"></i></div>
+          <span class="go">Open Movement</span>
+        </div>
+      </a>
+    </div>
+  </main>
+  <footer><span>AgenticOS · site designs</span><span>Designed and built by Abhinav Velaga</span></footer>
+</body>
+</html>

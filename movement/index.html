@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgenticOS — Calibre 0.6.1, an agent built like a movement</title>
+  <meta name="description" content="AgenticOS is an AI agent layer for Windows: right-click jobs, a command bar, voice, automations and 45 tools, with a safety escapement that checks every step.">
+  <meta name="author" content="Abhinav Velaga">
+  <meta name="theme-color" content="#0B1735">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300..600&family=Syncopate:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230B1735' stroke='%23D4AF6A' stroke-width='4'/%3E%3Cpath d='M50 28.5C55 45 55 45 71.5 50C55 55 55 55 50 71.5C45 55 45 55 28.5 50C45 45 45 45 50 28.5Z' fill='%23D4AF6A'/%3E%3C/svg%3E">
+  <script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  },
+  "integrity": {
+    "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js": "sha384-IDC7sAMAIMB/TZ6dgKKPPAKZ2bXXXP8+FBMBC8cU319eBhKITx+PaalhfDkDNH28",
+    "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/EffectComposer.js": "sha384-L+Ns9skCAqjab7aG8LH5VLknBCoENW7p37sOj39jnITwlWZFabWc29JwzgYf6ygy",
+    "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/MaskPass.js": "sha384-SDM80tiGflO8UDV/QzR/mASjcc/+wF7KfRVFNHJUIPcTctwoPI8GoWVTlccZw7V4",
+    "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/OutputPass.js": "sha384-pAQ55aG4oXjA92n2goVLMWU14Ik/bNUs29MfxOM6meGyGzTJoFm7WxEU0D0SqsNI",
+    "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/Pass.js": "sha384-gSqIFh8vMmp1veyOysIS3KPVUl/A5JPefYvW4b89OeYeW0bwkrjN7qcC1h0XJK/K",
+    "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/RenderPass.js": "sha384-JBzMcXwTgF2e9tw3AU4+jg+nVDdl7hTHlT0C5qZVa/1DUUe/KIm4L3e2jorIH28/",
+    "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/ShaderPass.js": "sha384-zetU6HhR/vTtgSvnS9DE+GQPZhVT/ZOSLa/1+DSM6rkM9hvBgQWr9bCEosZt93ch",
+    "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/UnrealBloomPass.js": "sha384-NLbvCtTvm5zjFCKW1mFWUjcnFLVOn258z3hKOAoYCXJ1DtQO54I+x5LPquFbIig+",
+    "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/shaders/CopyShader.js": "sha384-kzVlcj2amFaRNIWZ5zE0PmIN+QTNWWvrgKk31S8N/7w0nf7Qq3xqxHRLbD2UPPSl",
+    "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/shaders/LuminosityHighPassShader.js": "sha384-a6qrIDfNt1Ss7Z4VtgMalz9gq8H/Up3lSSf1Agc4HRaDMvNd9eP9k7DckAv5JxQF",
+    "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/shaders/OutputShader.js": "sha384-CdpJL3xlIkjJQAbzgyazSoOx+/oBcwUCsBVSU25SKy8/PEdYEn24U+4mnmx3R4YX"
+  }
+}
+  </script>
+  <script>
+    (function () {
+      var pref = null; try { pref = localStorage.getItem("aos-motion"); } catch (e) {}
+      var sys = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.AOS_REDUCE = pref === "off" ? true : pref === "on" ? false : sys;
+      var c = document.documentElement.classList; c.add("js"); if (window.AOS_REDUCE) c.add("reduce");
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#install">Skip to install</a>
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="AgenticOS, back to top">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="3"/><path d="M50 28.5C55 45 55 45 71.5 50C55 55 55 55 50 71.5C45 55 45 55 28.5 50C45 45 45 45 50 28.5Z" fill="currentColor"/></svg>
+      <span>AgenticOS</span>
+    </a>
+    <nav class="nav-links" aria-label="Parts of the movement">
+      <a href="#dial" data-nav="1,2">Dial</a>
+      <a href="#train" data-nav="3">Gear train</a>
+      <a href="#escapement" data-nav="4,5">Escapement</a>
+      <a href="#mainspring" data-nav="6,7">Power</a>
+      <a href="#complications" data-nav="8">Complications</a>
+      <a href="#calibre" data-nav="9">Calibre</a>
+    </nav>
+    <div class="nav-end">
+      <button id="motion" class="motion" type="button" aria-pressed="true"><span class="motion-dot" aria-hidden="true"></span><span class="motion-label">Motion on</span></button>
+      <a class="btn btn-gold btn-sm" href="#install">Install</a>
+    </div>
+  </header>
+
+  <aside class="reserve" aria-label="Power reserve: scrolling winds the rotor">
+    <span class="reserve-label">Reserve</span>
+    <span class="reserve-track"><span class="reserve-fill" id="reserveFill"></span></span>
+    <span class="reserve-hint">scroll winds it</span>
+  </aside>
+
+  <main id="top">
+    <!-- 0 · hero -->
+    <section class="sc sc--left sc--hero" data-scene="0" aria-labelledby="h-hero">
+      <div class="txt">
+        <p class="label">Calibre 0.6.1 · Automatic · for Windows</p>
+        <h1 id="h-hero" class="display">An agent built<br>like a <em>movement.</em></h1>
+        <p class="lede">AgenticOS is an AI agent layer for Windows that does real work, not just clicks. Hundreds of small parts — right-click jobs, a command bar, voice, automations and 45 tools — turning around one escapement that checks every step before it happens.</p>
+        <div class="cta">
+          <a class="btn btn-gold" href="#install">Download AgenticOS-Setup.exe</a>
+          <a class="btn btn-line" href="#dial">Open the case back <span aria-hidden="true">↓</span></a>
+        </div>
+        <div data-aos="stats"></div>
+      </div>
+    </section>
+
+    <!-- 1 · dial -->
+    <section class="sc sc--left" id="dial" data-scene="1" aria-labelledby="h-dial">
+      <div class="txt">
+        <p class="label"><span class="no">I</span>The dial</p>
+        <h2 id="h-dial" class="display-2">Everything you touch.</h2>
+        <p>The dial is the part you read and wind. In AgenticOS it's the right-click menu: right-click files, a folder, the desktop or a drive, choose AgenticOS, and pick a job. Each job appears as a small card near the clock, with its plan, any approval it needs, and buttons to open the result or undo.</p>
+        <div class="tabs" role="tablist" aria-label="Right-click on" data-tabs="jobs">
+          <button role="tab" id="t-files" aria-controls="p-files" aria-selected="true" data-tab="files">Files</button>
+          <button role="tab" id="t-folder" aria-controls="p-folder" aria-selected="false" tabindex="-1" data-tab="folder">A folder</button>
+          <button role="tab" id="t-desktop" aria-controls="p-desktop" aria-selected="false" tabindex="-1" data-tab="desktop">The desktop</button>
+          <button role="tab" id="t-drive" aria-controls="p-drive" aria-selected="false" tabindex="-1" data-tab="drive">A drive</button>
+        </div>
+        <div role="tabpanel" id="p-files" aria-labelledby="t-files" data-aos="jobs.files"></div>
+        <div role="tabpanel" id="p-folder" aria-labelledby="t-folder" data-aos="jobs.folder" hidden></div>
+        <div role="tabpanel" id="p-desktop" aria-labelledby="t-desktop" data-aos="jobs.desktop" hidden></div>
+        <div role="tabpanel" id="p-drive" aria-labelledby="t-drive" data-aos="jobs.drive" hidden></div>
+        <h3>Notes on the jobs</h3><div data-aos="jobNotes"></div>
+        <h3>The cards</h3><div data-aos="cards"></div><div data-aos="dashboard"></div>
+      </div>
+    </section>
+
+    <!-- 2 · hands -->
+    <section class="sc sc--right" id="hands" data-scene="2" aria-labelledby="h-hands">
+      <div class="txt">
+        <p class="label"><span class="no">II</span>The hands</p>
+        <h2 id="h-hands" class="display-2">Hands that ask before they move.</h2>
+        <p>Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> anywhere and type, or hold a key and talk. When work needs an app, AgenticOS uses Windows the way you do. It sees the screen as structure, and before every keystroke it checks that the right window is still in front.</p>
+        <div data-aos="hotkeys"></div>
+        <h3>The command bar</h3><div data-aos="bar"></div>
+        <h3>Eyes and hands</h3>
+        <dl class="aos-pairs"><div class="aos-pair"><dt>Eyes</dt><dd>Screenshots with numbered controls drawn on, the UI Automation tree of any window, OCR of any window or image, PDF text.</dd></div><div class="aos-pair"><dt>Hands</dt><dd>Click by control or position, type, shortcuts, scroll, drag, focus and close windows, launch apps by name, open files and URLs.</dd></div><div class="aos-pair"><dt>Blind to itself</dt><dd>Its cards, pop-ups and bar are hidden from its own screenshots, so it never sees or clicks its own controls.</dd></div></dl>
+      </div>
+    </section>
+
+    <!-- 3 · gear train -->
+    <section class="sc sc--left" id="train" data-scene="3" aria-labelledby="h-train">
+      <div class="txt">
+        <p class="label"><span class="no">III</span>The gear train</p>
+        <h2 id="h-train" class="display-2">Forty-five wheels, one direction.</h2>
+        <p>Turn it over. Behind the jobs is a full agent: it looks, plans, acts and checks the result, choosing from 45 tools. Only one task uses your screen at a time; background tasks run in parallel, and big jobs split into sub-tasks.</p>
+        <div data-aos="tools"></div>
+        <h3>What the train drives</h3><div data-aos="abilities"></div>
+      </div>
+    </section>
+
+    <!-- 4 · escapement -->
+    <section class="sc sc--right" id="escapement" data-scene="4" aria-labelledby="h-esc">
+      <div class="txt">
+        <p class="label"><span class="no">IV</span>The escapement</p>
+        <h2 id="h-esc" class="display-2">Every tick is checked.</h2>
+        <p>In a watch, the escapement lets the power out one beat at a time. In AgenticOS, every action is risk-rated before it happens, and you choose how freely it may run.</p>
+        <div data-aos="safetyModes"></div>
+        <h3>The rules</h3><div data-aos="safety"></div>
+      </div>
+    </section>
+
+    <!-- 5 · jewels -->
+    <section class="sc sc--left" id="jewels" data-scene="5" aria-labelledby="h-jewels">
+      <div class="txt">
+        <p class="label"><span class="no">V</span>The jewels</p>
+        <h2 id="h-jewels" class="display-2">Seven that never move.</h2>
+        <p>Rubies sit where wear would do the most harm. These seven actions are blocked in every mode, Automatic included.</p>
+        <div data-aos="blocked"></div>
+        <h3>Privacy</h3><div data-aos="privacy"></div>
+      </div>
+    </section>
+
+    <!-- 6 · mainspring -->
+    <section class="sc sc--right" id="mainspring" data-scene="6" aria-labelledby="h-main">
+      <div class="txt">
+        <p class="label"><span class="no">VI</span>The mainspring</p>
+        <h2 id="h-main" class="display-2">Power from any model.</h2>
+        <p>All AI requests go through one AI Gateway. You never paste an API key: sign in with your email and a 6-digit code, and the key is stored encrypted for your Windows account.</p>
+        <div data-aos="gateway"></div>
+      </div>
+    </section>
+
+    <!-- 7 · rotor -->
+    <section class="sc sc--left" id="rotor" data-scene="7" aria-labelledby="h-rotor">
+      <div class="txt">
+        <p class="label"><span class="no">VII</span>The rotor</p>
+        <h2 id="h-rotor" class="display-2">Self-winding.</h2>
+        <p>An automatic watch winds itself as you wear it. AgenticOS updates itself while you're away, checks every download against its checksum, and steps back if a new version doesn't start.</p>
+        <div data-aos="updates"></div>
+      </div>
+    </section>
+
+    <!-- 8 · complications -->
+    <section class="sc sc--right" id="complications" data-scene="8" aria-labelledby="h-comp">
+      <div class="txt">
+        <p class="label"><span class="no">VIII</span>Complications</p>
+        <h2 id="h-comp" class="display-2">Five complications.</h2>
+        <p>A complication is anything a watch does beyond telling the time. Choose one to see it on the dial.</p>
+        <div class="tabs tabs--comp" role="tablist" aria-label="Complications" data-tabs="comp">
+          <button role="tab" id="c-t0" aria-controls="c-p0" aria-selected="true" data-tab="0">Moon phase</button>
+          <button role="tab" id="c-t1" aria-controls="c-p1" aria-selected="false" tabindex="-1" data-tab="1">Calendar</button>
+          <button role="tab" id="c-t2" aria-controls="c-p2" aria-selected="false" tabindex="-1" data-tab="2">Chronograph</button>
+          <button role="tab" id="c-t3" aria-controls="c-p3" aria-selected="false" tabindex="-1" data-tab="3">Power reserve</button>
+          <button role="tab" id="c-t4" aria-controls="c-p4" aria-selected="false" tabindex="-1" data-tab="4">Minute repeater</button>
+        </div>
+        <div role="tabpanel" id="c-p0" aria-labelledby="c-t0"><p class="comp-name">Reminders and schedules</p><div data-aos="reminders"></div><p class="aos-note">Schedules run once, every N minutes, or daily on the weekdays you choose. They're listed, and can be turned off or deleted, under Schedules in the dashboard.</p></div>
+        <div role="tabpanel" id="c-p1" aria-labelledby="c-t1" hidden><p class="comp-name">Outlook and meetings</p><p class="aos-note">With classic Outlook: search and read mail, save drafts and replies (sent only with your OK, showing every recipient and attachment), save attachments, list meetings with attendees and agenda, find free time, and Meeting prep — a briefing with purpose, agenda, people and open questions from related emails.</p></div>
+        <div role="tabpanel" id="c-p2" aria-labelledby="c-t2" hidden><p class="comp-name">Automations</p><div data-aos="automations"></div><div data-aos="automationNotes"></div></div>
+        <div role="tabpanel" id="c-p3" aria-labelledby="c-t3" hidden><p class="comp-name">Memory use</p><div data-aos="memory"></div><div data-aos="taskManager"></div></div>
+        <div role="tabpanel" id="c-p4" aria-labelledby="c-t4" hidden><p class="comp-name">Voice</p><div data-aos="voice"></div></div>
+      </div>
+    </section>
+
+    <!-- 9 · calibre -->
+    <section class="sc sc--wide" id="calibre" data-scene="9" aria-labelledby="h-cal">
+      <div class="txt txt--wide">
+        <p class="label"><span class="no">IX</span>Calibre AOS 0.6.1 · released November 26, 2026</p>
+        <h2 id="h-cal" class="display-2">The calibre sheet.</h2>
+        <dl class="spec">
+          <div><dt>Platform</dt><dd>Windows 10 and 11, on top of Windows (not a new kernel)</dd></div>
+          <div><dt>Components</dt><dd>45 agent tools in 8 groups</dd></div>
+          <div><dt>Tests</dt><dd>271 automated tests in 22 suites</dd></div>
+          <div><dt>Dependencies</dt><dd>None from npm; Windows' own UI Automation, speech and OCR</dd></div>
+          <div><dt>Native helper</dt><dd>C#, built on first run: capture, input, OCR, speech, DPAPI, tray, hotkeys, cards</dd></div>
+          <div><dt>Installer</dt><dd>AgenticOS-Setup.exe with its own Node.js; no administrator rights</dd></div>
+        </dl>
+        <div class="cols">
+          <div><h3>Where things are</h3><div data-aos="where"></div></div>
+          <div><h3>How it's built</h3><div data-aos="modules"></div></div>
+          <div><h3>Tests</h3><div data-aos="tests"></div></div>
+          <div><h3>Limitations</h3><div data-aos="limits"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · install -->
+    <section class="sc sc--left" id="install" data-scene="10" aria-labelledby="h-install">
+      <div class="txt">
+        <p class="label"><span class="no">X</span>Wind it</p>
+        <h2 id="h-install" class="display-2">Set it running.</h2>
+        <div data-aos="install"></div>
+        <div class="cta"><a class="btn btn-gold" href="https://github.com/abhinavvelaga-ups/agentic-os/releases/latest" rel="noopener">Download AgenticOS-Setup.exe</a></div>
+        <p class="small">The repository is private: downloads and updates need GitHub access to it. To uninstall: Settings → Apps → Installed apps → AgenticOS.</p>
+        <h3>From the source</h3>
+        <div data-aos="source"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot"><span>AgenticOS · Calibre 0.6.1</span><span>Designed and built by Abhinav Velaga</span></footer>
+
+  <script src="js/content.js"></script>
+  <script src="js/core.js"></script>
+  <script type="module" src="js/world.js"></script>
+</body>
+</html>
